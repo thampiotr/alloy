@@ -11,13 +11,13 @@ Keep this section and the progress checklist in the description of #6540 in sync
 changes, update both in the same step. In the issue, only change status: checkboxes, PR numbers,
 "open in #n" notes and the counts line. Leave the human-written prose above the checklist alone.
 
-Last refreshed 2026-11-05.
+Last refreshed 2026-11-26.
 
 - **Done:** 29 of 33 Docker tests have moved. Tracks A and B are complete, and `beyla` from track D
   is merged too (#7643).
-- **Open:** removing the `kafka` compose service (#7654), and `beyla-java` with the `tempo` compose
-  service (#7655).
-- **Next:** none. Once #7654 and #7655 merge, only track C is left.
+- **Open:** `beyla-java` with the `tempo` compose service (#7655). The `kafka` compose service is
+  gone (#7654).
+- **Next:** none. Once #7655 merges, only track C is left.
 - **Docker suite on main:** 4 tests. Three stay on Docker (track C) and `beyla-java` waits in
   track D.
 
@@ -662,12 +662,12 @@ methods twice is wasted churn.
 
 ## After tracks A and B
 
-The compose file on main runs `kafka`, `loki`, `mimir` and `tempo`. #7638 deleted `kafka-gen`.
+The compose file on main runs `loki`, `mimir` and `tempo`. #7638 deleted `kafka-gen` and #7654 `kafka`.
 `redis`, `mysql`, `postgres`, `prom-gen` and `snmp-simulator` (#7606) have already gone with their
 tests.
 
 Once tracks A and B are done, these have no consumer left, so delete them and their config
-directories: `kafka`, and its wait in `integration-tests/docker/main.go`. Open in #7654.
+directories: `kafka`, and its wait in `integration-tests/docker/main.go`. Done in #7654.
 
 `prom-gen` is different. #7355 deletes its compose service, because `prom-enrich` was its last Docker
 consumer, but the fixture itself stays. The k8s tests `prometheus-write-paths` and
