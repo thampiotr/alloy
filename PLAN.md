@@ -11,15 +11,13 @@ Keep this section and the progress checklist in the description of #6540 in sync
 changes, update both in the same step. In the issue, only change status: checkboxes, PR numbers,
 "open in #n" notes and the counts line. Leave the human-written prose above the checklist alone.
 
-Last refreshed 2026-11-26.
+Last refreshed 2026-12-08.
 
-- **Done:** 29 of 33 Docker tests have moved. Tracks A and B are complete, and `beyla` from track D
-  is merged too (#7643).
-- **Open:** `beyla-java` with the `tempo` compose service (#7655). The `kafka` compose service is
-  gone (#7654).
-- **Next:** none. Once #7655 merges, only track C is left.
-- **Docker suite on main:** 4 tests. Three stay on Docker (track C) and `beyla-java` waits in
-  track D.
+- **Done:** 30 of 33 Docker tests have moved. Tracks A, B and D are complete (#7643, #7655). The
+  `kafka` and `tempo` compose services are gone (#7654, #7655).
+- **Open:** none.
+- **Next:** none. Only track C is left.
+- **Docker suite on main:** 3 tests, all staying on Docker (track C).
 
 ## The triage rule
 
@@ -100,12 +98,12 @@ on main today.
 
 | State | Count |
 | --- | --- |
-| Done | 29 |
+| Done | 30 |
 | Open | 0 |
 | Track A, pending | 0 |
 | Track B, pending | 0 |
 | Track C, stays on Docker | 3 |
-| Track D, decide later | 1 |
+| Track D, decide later | 0 |
 
 Done so far:
 
@@ -140,6 +138,7 @@ Done so far:
 | `unix` | `prometheus-exporter-unix`; `static.prom` reaches `/etc/alloy` through `ExtraFiles` on `deps.Alloy`, and the pod runs unprivileged. See note K. | k8s | #7639 |
 | `loki-gcplog` | `loki-source-gcplog`, split: the push receiver as a pipeline test, the pull receiver as a k8s test with a new `deps.PubSubEmulator` | pipeline and k8s | #7640 |
 | `beyla` | `beyla-ebpf`; Alloy runs with `hostPID` and a privileged container, no extra mounts | k8s | #7643 |
+| `beyla-java` | `beyla-java` | k8s | #7655 |
 
 Open: none.
 
@@ -244,7 +243,7 @@ The assertion is about a third-party system, or about an engine or configuration
 | Test | Effort | What to decide |
 | --- | --- | --- |
 | `beyla` | high | The chart supports `hostPID` and `privileged`, and Beyla on k8s is the primary real deployment, so the value is high. The risk is also high: eBPF on kind nodes needs the right kernel, plus `debugfs` and `bpf` mounts. Prove eBPF works in kind first. Keep Docker until then. **Spike:** eBPF works in kind with `hostPID` and `privileged` only, no extra mounts, both on the Mac and on GitHub's Ubuntu runner. Merged in #7643. |
-| `beyla-java` | high | Adds the OBI Java agent injector attaching into a JVM in a separate container. Do this only after `beyla` works. Open in #7655. The Docker test never proved SDK-injected spans: Tempo's search reads only the first repeated `tags` parameter, and the injected agent has no OTel SDK. The k8s test asserts the JVM runtime metrics that only the attached agent reports instead. |
+| `beyla-java` | high | Adds the OBI Java agent injector attaching into a JVM in a separate container. Do this only after `beyla` works. Merged in #7655. The Docker test never proved SDK-injected spans: Tempo's search reads only the first repeated `tags` parameter, and the injected agent has no OTel SDK. The k8s test asserts the JVM runtime metrics that only the attached agent reports instead. |
 
 ## Definition of done for one step
 
